@@ -1,0 +1,43 @@
+{% extends 'content.html' %}
+{% block content %}
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-2 text-gray-800">Отчёты</h1>
+
+
+</div>
+
+<div class="table-responsive">
+    <table class="table table-bordered" id="DetailTable" width="100%" cellspacing="0">
+        <thead>
+        <tr>
+            <th>Время создания</th>
+            <th>Статус</th>
+            <th>Пользователь</th>
+            <th>Имя файла</th>
+
+
+        </tr>
+        </thead>
+        <tbody>
+        {% for report in reports %}
+        <tr>
+            <td>{{ report.created_at }}</td>
+            <td>
+                {% if report.status %}
+                активный файл
+                {% else %}
+                неактивный файл
+                {% endif %}
+            </td>
+            <td>{{ report.user }}</td>
+            <td>{{ report.name }}</td>
+
+
+       </tr>
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+</div>
+{% endblock %}

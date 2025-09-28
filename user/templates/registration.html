@@ -1,18 +1,55 @@
-{% extends 'base/content.html' %}
+{% extends 'content.html' %}
 {% block title %}
 
-<div class="jumbotron jumbotron-fluid">
-    <div class="container text-center py-5">
-        <h3 class="font-weight-bold">Создание пользователя</h3>
-        <p class="lead my-4">Регистрация</p>
-    </div>
-</div>
+
 {% endblock %}
 {% block auth %}
-<form method="post" enctype="multipart/form-data">
+<body class="bg-gradient-primary">
+
+<div class="container">
+
+
+    <div class="row justify-content-center">
+
+        <div class="col-xl-4 col-lg-12 col-md-9">
+
+            <div class="card o-hidden border-0 shadow-lg my-5">
+                <div class="card-body p-0">
+
+                    <div class="row">
+
+                        <div class="col-lg-12">
+                            <div class="p-5">
+                                <div class="text-center">
+                                    <h1 class="h4 text-gray-900 mb-4">Добро пожаловать!</h1>
+                                </div>
+<form method="post" enctype="multipart/form-data" class="user">
     {% csrf_token %}
     {{ form.as_p }}
-    <button type="submit">Зарегистрировать</button>
-    <a href="#" class="btn">Отменить</a>
+    <button type="submit" class="btn btn-primary btn-user btn-block">
+                                    Зарегистрировать
+                                </button>
+
+    <a href="{% url 'user:login' %}" class="btn btn-primary btn-user btn-block">Отменить</a>
 </form>
+                                <hr>
+
+                                <div class="text-center">
+                                    <a class="small" href="{% url 'main:main' %}">На главную</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+
+
 {% endblock %}

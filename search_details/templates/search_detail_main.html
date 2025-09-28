@@ -1,0 +1,106 @@
+{% extends 'content.html' %}
+{% block content %}
+<div class="d-sm-flex align-items-center justify-content-between mb-4">
+    <h1 class="h3 mb-2 text-gray-800">Таблица поиска запчастей</h1>
+
+    <a id="btn_fileupload" class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm"><i
+            class="fas fa-download fa-sm text-white-50"></i> Загрузить файл Excel</a>
+</div>
+ <input type="file" class="form-control" id="excel_file" name="excel_file" accept=".xlsx,.xls,.xlsm" style="display:none;">
+<!-- Сообщения -->
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+<div class="table-responsive">
+    <table class="table table-bordered" id="DetailTable" width="100%" cellspacing="0">
+        <thead>
+        <tr>
+            <th>Склад</th>
+            <th>Деталь</th>
+            <th>Количество</th>
+            <th>Компания</th>
+            <th>Тип деталей</th>
+
+        </tr>
+        </thead>
+        <tbody>
+        {% for detail in all_details %}
+        <tr>
+            <td>{{ detail.sklad }}</td>
+            <td>{{ detail.name_detail }}</td>
+            <td>{{ detail.count }}</td>
+            <td>{{ detail.company }}</td>
+            <td>{{ detail.details }}</td>
+
+
+        </tr>
+        {% endfor %}
+        </tbody>
+
+    </table>
+</div>
+{% csrf_token %}
+<script>
+    let table = new DataTable('#DetailTable')
+    let btn_fileupload = document.getElementById("btn_fileupload")
+    let input_file = document.getElementById("excel_file")
+    btn_fileupload.addEventListener("click", () =>{
+    input_file.click()
+    })
+
+input_file.addEventListener("change", (e) => {
+    let files = e.target.files;
+
+    if (files.length > 0) {
+        let file = files[0];
+        console.log("Выбран файл:", file.name);
+        console.log("Размер:", file.size, "байт");
+        console.log("Тип:", file.type);
+
+
+        uploadSelectedFile();
+    } else {
+        console.log("Файл не выбран");
+    }
+});
+
+function uploadSelectedFile() {
+    let files = input_file.files;
+
+    if (files.length === 0) {
+        alert("Файл не выбран!");
+        return;
+    }
+
+    let file = files[0];
+
+
+
+    let formData = new FormData();
+    formData.append('excel_file', file);
+    formData.append('csrfmiddlewaretoken', getCSRFToken());
+
+
+    fetch('{% url 'search_details:upload' %}', {
+        method: 'POST',
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        location.reload()
+
+    })
+    .catch(error => {
+        location.reload();
+    });
+}
+    function getCSRFToken() {
+    return document.querySelector('[name=csrfmiddlewaretoken]').value;
+}
+</script>
+{% endblock %}

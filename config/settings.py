@@ -12,6 +12,10 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 import os
 from pathlib import Path
 
+from dotenv import load_dotenv
+
+load_dotenv()
+
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -57,7 +61,7 @@ ROOT_URLCONF = "config.urls"
 TEMPLATES = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
-        "DIRS": [],
+        "DIRS": [BASE_DIR/"base_templates"],
         "APP_DIRS": True,
         "OPTIONS": {
             "context_processors": [
@@ -122,13 +126,18 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = "static/"
+STATICFILES_DIRS = [BASE_DIR / "static"]
+
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-AUTH_USER_MODEL = "users.User"
+AUTH_USER_MODEL = "user.User"
+
+# Настройки для тестирования
+EMAIL_BACKEND = 'django.core.mail.backends.locmem.EmailBackend'
 
 
 EMAIL_HOST = os.getenv("EMAIL_HOST")
@@ -140,3 +149,8 @@ EMAIL_USE_SSL = os.getenv("EMAIL_USE_SSL") == "True"
 
 SERVER_EMAIL = EMAIL_HOST_USER
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+
+AUTH_PASSWORD_VALIDATORS = ""
+
+LOGIN_URL = "user:login"
+LOGOUT_REDIRECT_URL = "user:login"
