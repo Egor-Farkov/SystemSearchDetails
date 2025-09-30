@@ -7,10 +7,10 @@ User = get_user_model()
 @pytest.fixture
 def user_data():
     return {
-        'email': 'test@example.com',
-        'password': 'testpass123',
-        'first_name': 'John',
-        'last_name': 'Doe'
+        "email": "test@example.com",
+        "password": "testpass123",
+        "first_name": "John",
+        "last_name": "Doe",
     }
 
 
@@ -20,6 +20,7 @@ def create_user(user_data):
         data = user_data.copy()
         data.update(kwargs)
         return User.objects.create_user(**data)
+
     return make_user
 
 

@@ -1,7 +1,6 @@
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.shortcuts import render
-from django.views.generic import TemplateView, ListView
-from packaging.requirements import Requirement
+from django.views.generic import ListView
+
 
 from user.models import ReportFile
 
@@ -19,9 +18,10 @@ class MainTemplateView(LoginRequiredMixin, ListView):
         model (ReportFile): Модель отчетов для отображения
         context_object_name (str): Имя переменной контекста для списка отчетов
     """
-    template_name = 'main_page.html'
+
+    template_name = "main_page.html"
     model = ReportFile
-    context_object_name = 'reports'
+    context_object_name = "reports"
 
     def get_queryset(self):
         """

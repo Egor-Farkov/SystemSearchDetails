@@ -3,9 +3,10 @@ import secrets
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.mail import send_mail
-from django.shortcuts import redirect, get_object_or_404
+from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse_lazy
 from django.views.generic import CreateView, UpdateView
+
 from config.settings import EMAIL_HOST_USER
 from user.forms import CustomUserCreationForm, UserEditForm
 from user.models import User
@@ -22,9 +23,10 @@ class CustomUserCreationView(CreateView):
     - Отправка email с ссылкой для подтверждения регистрации
     - Перенаправление на страницу входа после успешной регистрации
     """
-    template_name = 'registration.html'
+
+    template_name = "registration.html"
     form_class = CustomUserCreationForm
-    success_url = reverse_lazy('user:login')
+    success_url = reverse_lazy("user:login")
 
     def form_valid(self, form):
         """
@@ -47,13 +49,17 @@ class CustomUserCreationView(CreateView):
         user.token = secrets.token_hex(16)
         user.save()
         address = self.request.get_host()
-        url = f'http://{address}/user/valid_token/{user.token}'
+        url = f"http://{address}/user/valid_token/{user.token}"
 
         try:
-            send_mail(subject='Подтвердите email', message=f'Перейдите по ссылке {url}',
-                      from_email=EMAIL_HOST_USER, recipient_list=[user.email])
+            send_mail(
+                subject="Подтвердите email",
+                message=f"Перейдите по ссылке {url}",
+                from_email=EMAIL_HOST_USER,
+                recipient_list=[user.email],
+            )
 
-        except Exception as err:
+        except Exception:
 
             raise ValidationError("проверьте данные и повторите позже")
 
@@ -79,7 +85,7 @@ def valid_user_from_email(request, token):
     if user:
         user.is_active = True
         user.save()
-        return redirect('user:login')
+        return redirect("user:login")
 
     return PermissionDenied
 
@@ -100,7 +106,8 @@ class UserUpdateView(LoginRequiredMixin, UpdateView):
         template_name (str): Шаблон для отображения формы
         success_url (str): URL для перенаправления после успешного обновления
     """
+
     model = User
     form_class = UserEditForm
-    template_name = 'profile.html'
-    success_url = reverse_lazy('main:main')
+    template_name = "profile.html"
+    success_url = reverse_lazy("main:main")

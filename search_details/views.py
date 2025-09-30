@@ -21,7 +21,8 @@ class SearchTemplateView(ListView):
         template_name (str): Путь к HTML шаблону
         model (Detail): Модель детали для отображения
     """
-    template_name = 'search_detail_main.html'
+
+    template_name = "search_detail_main.html"
     model = Detail
 
     def get_context_data(self, **kwargs):
@@ -36,7 +37,7 @@ class SearchTemplateView(ListView):
                 - all_details: QuerySet деталей текущего пользователя
         """
         context = super().get_context_data(**kwargs)
-        context['all_details'] = Detail.objects.filter(user=self.request.user).all()
+        context["all_details"] = Detail.objects.filter(user=self.request.user).all()
         return context
 
 
@@ -64,16 +65,16 @@ def upload_excel_action(request):
     """
     try:
         # Проверяем наличие файла
-        if 'excel_file' not in request.FILES:
+        if "excel_file" not in request.FILES:
             messages.error(request, "Файл не выбран")
-            return redirect(reverse('search_details:search'))
+            return redirect(reverse("search_details:search"))
 
-        excel_file = request.FILES['excel_file']
+        excel_file = request.FILES["excel_file"]
 
         # Валидация расширения файла
-        if not excel_file.name.endswith(('.xlsx', '.xls', 'xlsm')):
+        if not excel_file.name.endswith((".xlsx", ".xls", "xlsm")):
             messages.error(request, "Разрешены только файлы Excel (.xlsx, .xls, .xlsm)")
-            return redirect(reverse('search_details:search'))
+            return redirect(reverse("search_details:search"))
 
         # Деактивируем старые отчеты и удаляем старые детали пользователя
         ReportFile.objects.filter(user=request.user).all().update(status=False)
@@ -81,23 +82,27 @@ def upload_excel_action(request):
 
         # Итерация через генератор с фильтрацией
         for record in parse_excel(excel_file):
-            sklad = record['sklad'] if isinstance(record['sklad'], str) else ''
-            name_detail = record['name_detail']
-            count = record['count']
-            company = record['company'] if isinstance(record['company'], str) else ''
-            details = record['details'] if isinstance(record['details'], str) else ''
+            sklad = record["sklad"] if isinstance(record["sklad"], str) else ""
+            name_detail = record["name_detail"]
+            count = record["count"]
+            company = record["company"] if isinstance(record["company"], str) else ""
+            details = record["details"] if isinstance(record["details"], str) else ""
 
             # Создаем запись только если name_detail является числом
             if not isinstance(name_detail, int):
-                Detail.objects.create(sklad=sklad, name_detail=name_detail, count=count, company=company,
-                                      details=details, user=request.user)
+                Detail.objects.create(
+                    sklad=sklad,
+                    name_detail=name_detail,
+                    count=count,
+                    company=company,
+                    details=details,
+                    user=request.user,
+                )
 
         # Создаем запись о новом отчете
         ReportFile.objects.create(name=excel_file.name, user=request.user)
 
-
-
     except Exception as e:
         messages.error(request, f"Ошибка загрузки: {str(e)}")
 
-    return redirect(reverse('search_details:search'))
+    return redirect(reverse("search_details:search"))

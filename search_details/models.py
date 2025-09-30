@@ -20,6 +20,7 @@ class Detail(models.Model):
         company (CharField): Наименование компании-производителя или владельца
         details (CharField): Дополнительная информация или описание детали
     """
+
     user = ForeignKey(User, on_delete=models.CASCADE)
     sklad = models.TextField(blank=True, null=True)
     name_detail = models.CharField(max_length=100, blank=True, null=True)
@@ -35,6 +36,7 @@ class Detail(models.Model):
             verbose_name (str): Человекочитаемое имя модели в единственном числе
             verbose_name_plural (str): Человекочитаемое имя модели во множественном числе
         """
+
         verbose_name = "Деталь"
         verbose_name_plural = "Детали"
 

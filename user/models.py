@@ -16,6 +16,7 @@ class User(AbstractUser):
         email (EmailField): Email пользователя, используется как уникальный идентификатор
         token (CharField): Токен для подтверждения email и других операций
     """
+
     username = models.CharField(max_length=100, null=True, blank=True)
     email = models.EmailField(unique=True)
     token = models.CharField(max_length=100, null=True, blank=True)
@@ -31,6 +32,7 @@ class User(AbstractUser):
             verbose_name (str): Человекочитаемое имя модели в единственном числе
             verbose_name_plural (str): Человекочитаемое имя модели во множественном числе
         """
+
         verbose_name = "Пользователь"
         verbose_name_plural = "Пользователи"
 
@@ -60,6 +62,7 @@ class ReportFile(models.Model):
         user (ForeignKey): Ссылка на пользователя, которому принадлежит отчет
         name (CharField): Название отчета
     """
+
     created_at = models.DateTimeField(auto_now=True)
     status = models.BooleanField(default=True)
     user = models.ForeignKey(User, on_delete=CASCADE)
@@ -73,6 +76,7 @@ class ReportFile(models.Model):
             verbose_name (str): Человекочитаемое имя модели в единственном числе
             verbose_name_plural (str): Человекочитаемое имя модели во множественном числе
         """
+
         verbose_name = "Отчёт"
         verbose_name_plural = "Отчёты"
 
